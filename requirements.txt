@@ -1,0 +1,9 @@
+streamlit
+pandas
+numpy
+rank-bm25
+sentence-transformers
+faiss-cpu
+biopython
+tqdm
+jupyter
