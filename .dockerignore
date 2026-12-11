@@ -1,0 +1,10 @@
+.git
+.venv
+.venv*
+__pycache__
+*.pyc
+.pytest_cache
+data/raw
+data/app.db
+data/user_workspace.json
+tests
