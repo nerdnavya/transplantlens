@@ -1,0 +1,7 @@
+{
+  "model_name": "all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "num_documents": 1724,
+  "similarity_metric": "inner_product_on_normalized_vectors",
+  "source_file": "C:\\Users\\NAVYA\\Desktop\\transplantlens-hybrid-rag\\data\\processed\\papers_labeled.csv"
+}
