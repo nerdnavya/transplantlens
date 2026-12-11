@@ -13,7 +13,9 @@ import os
 from pathlib import Path
 import sqlite3
 
-DB_PATH = Path(__file__).resolve().parents[1] / "data" / "app.db"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DB_PATH = PROJECT_ROOT / "data" / "app.db"
+ENV_FILES = (PROJECT_ROOT / ".env.local", PROJECT_ROOT / ".env")
 
 SQLITE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS feedback (
@@ -48,9 +50,29 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _read_env_var(name: str) -> str:
+    """Read a key from .env.local / .env without mutating os.environ or logging values."""
+    for env_path in ENV_FILES:
+        if not env_path.exists():
+            continue
+        try:
+            for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+                line = raw_line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                if line.startswith("export "):
+                    line = line[len("export "):].strip()
+                key, _, value = line.partition("=")
+                if key.strip() == name:
+                    return value.strip().strip('"').strip("'")
+        except OSError:
+            continue
+    return ""
+
+
 def get_database_url(database_url: str | None = None) -> str | None:
     """Return configured Postgres connection string, or None for local SQLite."""
-    url = (database_url or os.environ.get("DATABASE_URL") or "").strip()
+    url = (database_url or os.environ.get("DATABASE_URL") or _read_env_var("DATABASE_URL")).strip()
     if url.startswith("postgres://"):
         url = "postgresql://" + url[len("postgres://"):]
     return url or None

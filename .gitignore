@@ -18,3 +18,5 @@ data/processed/*
 !data/processed/papers_labeled.csv
 !data/processed/faiss/
 !data/evaluation/
+.neon
+node_modules/

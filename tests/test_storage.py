@@ -19,13 +19,13 @@ class TestFeedbackStorage(unittest.TestCase):
             storage.get_database_url("postgres://user:pass@host/db"),
             "postgresql://user:pass@host/db",
         )
-        with patch.dict(os.environ, {}, clear=True):
+        with patch.object(storage, "ENV_FILES", ()), patch.dict(os.environ, {}, clear=True):
             self.assertIsNone(storage.get_database_url(None))
 
     def test_sqlite_feedback_upsert_and_summary(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             db_file = Path(tmpdir) / "test_feedback.db"
-            with patch.dict(os.environ, {}, clear=True):
+            with patch.object(storage, "ENV_FILES", ()), patch.dict(os.environ, {}, clear=True):
                 storage.init_feedback_db(sqlite_path=db_file)
 
                 # Two different visitors rating the same sentence don't overwrite each other.
