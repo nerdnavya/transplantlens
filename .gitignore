@@ -1,3 +1,20 @@
-
+# Secrets & local environments
+.env
+.env.*
 .venv/
-data/
+.venv*/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.DS_Store
+
+# Ignore raw downloads and local databases/state, while keeping processed index & eval set
+data/*
+data/app.db
+data/user_workspace.json
+!data/processed/
+data/processed/*
+!data/processed/papers_labeled.csv
+!data/processed/faiss/
+!data/evaluation/

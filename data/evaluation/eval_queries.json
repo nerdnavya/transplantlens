@@ -1,0 +1,87 @@
+[
+  {
+    "query": "Which biomarkers are used to evaluate kidney graft viability during normothermic machine perfusion?",
+    "organ": "kidney",
+    "relevant_pmids": ["42770166", "41848809", "23385886", "32031281", "40485005"],
+    "good_snippets": [
+      "Glutathione S-transferase",
+      "biomarker",
+      "viability"
+    ],
+    "bad_snippets": [
+      "biliary complications",
+      "bile lactate"
+    ],
+    "expect_empty": false
+  },
+  {
+    "query": "How is lactate clearance used to assess liver viability during normothermic perfusion?",
+    "organ": "liver",
+    "relevant_pmids": ["34805491", "40727545", "37548353", "34619014", "29564205"],
+    "good_snippets": [
+      "lactate clearance",
+      "viability",
+      "bile lactate"
+    ],
+    "bad_snippets": [
+      "delayed graft function in kidney"
+    ],
+    "expect_empty": false
+  },
+  {
+    "query": "What research exists on ischemia reperfusion injury in kidney transplantation?",
+    "organ": "kidney",
+    "relevant_pmids": ["33142791", "23566221", "25993079", "40699682", "31921864"],
+    "good_snippets": [
+      "ischemia-reperfusion injury",
+      "kidney"
+    ],
+    "bad_snippets": [
+      "hepatic"
+    ],
+    "expect_empty": false
+  },
+  {
+    "query": "How do hypothermic and normothermic machine perfusion compare for kidney preservation?",
+    "organ": "kidney",
+    "relevant_pmids": ["33560723", "28807212", "34309868", "34514106", "39878386"],
+    "good_snippets": [
+      "Hypothermic machine perfusion",
+      "Normothermic machine perfusion",
+      "kidney"
+    ],
+    "bad_snippets": [
+      "biliary"
+    ],
+    "expect_empty": false
+  },
+  {
+    "query": "flavin mononucleotide FMN assessment during hypothermic oxygenated liver perfusion",
+    "organ": "liver",
+    "relevant_pmids": ["42646517", "39251091", "39787526", "31592808", "42817598"],
+    "good_snippets": [
+      "flavin",
+      "HOPE"
+    ],
+    "bad_snippets": [
+      "renal"
+    ],
+    "expect_empty": false
+  },
+  {
+    "query": "best pizza toppings in Naples",
+    "organ": "auto",
+    "relevant_pmids": [],
+    "good_snippets": [],
+    "bad_snippets": [],
+    "expect_empty": true
+  },
+  {
+    "query": "heart transplant rejection immunosuppressive therapy",
+    "organ": "auto",
+    "relevant_pmids": [],
+    "good_snippets": [],
+    "bad_snippets": [],
+    "expect_empty": true
+  }
+]
